@@ -1,0 +1,15 @@
+filters:
+  and:
+    - type == "book"
+    - '!file.inFolder("08 Templates")'
+views:
+  - type: table
+    name: Reading
+    order:
+      - file.name
+      - author
+      - status
+      - rating
+    sort:
+      - property: status
+        direction: ASC

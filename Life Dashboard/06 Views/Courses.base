@@ -1,0 +1,14 @@
+filters:
+  and:
+    - type == "course"
+    - '!file.inFolder("08 Templates")'
+views:
+  - type: cards
+    name: Classes
+    order:
+      - file.name
+      - term
+    sort:
+      - property: file.name
+        direction: ASC
+    cardSize: 180

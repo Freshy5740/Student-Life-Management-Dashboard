@@ -1,0 +1,32 @@
+filters:
+  and:
+    - '!file.inFolder("08 Templates")'
+views:
+  - type: table
+    name: Days
+    filters:
+      and:
+        - type == "daily"
+    order:
+      - file.name
+      - mood
+      - sleep_h
+      - run_mi
+      - run_pace
+    sort:
+      - property: date
+        direction: DESC
+  - type: table
+    name: Lifts
+    filters:
+      and:
+        - type == "lift"
+    order:
+      - file.name
+      - bench_lb
+      - squat_lb
+      - deadlift_lb
+      - pullups
+    sort:
+      - property: date
+        direction: DESC

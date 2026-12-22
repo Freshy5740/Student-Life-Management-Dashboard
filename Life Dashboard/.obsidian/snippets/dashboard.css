@@ -1,0 +1,81 @@
+/* Life Dashboard look. Works in dark and light mode.
+   To use your school's colors, change the two lines below. */
+body { --ld-brand:#003594; --ld-brand-2:#b98008; }
+.theme-dark  { --ld-blue:#7da6ff; --ld-gold:#ffc447; --ld-card:rgba(255,255,255,.045); --ld-line:rgba(255,255,255,.10); }
+.theme-light { --ld-blue:#003594; --ld-gold:#9a6500; --ld-card:rgba(0,53,148,.04);    --ld-line:rgba(0,53,148,.16); }
+body {
+  --link-color:var(--ld-blue); --link-color-hover:var(--ld-gold);
+  --link-external-color:var(--ld-blue); --link-external-color-hover:var(--ld-gold); --link-external-decoration:none; --link-unresolved-color:var(--ld-blue); --link-decoration:none; --link-decoration-hover:underline;
+  --interactive-accent:#2f62c9; --interactive-accent-hover:#4678df; --text-accent:var(--ld-blue);
+  --h1-size:1.9em; --h2-size:1.3em; --h3-size:1.1em;
+  --h2-color:var(--ld-blue); --h3-color:var(--ld-gold);
+  --line-height-normal:1.65; --file-line-width:820px;
+}
+
+/* Sidebar: one icon per numbered folder */
+.nav-folder-title[data-path^="0"]:not([data-path*="/"]) { font-weight:600; padding-top:5px; padding-bottom:5px; }
+.nav-folder-title:not([data-path*="/"]) .nav-folder-title-content::before { margin-right:7px; }
+.nav-folder-title[data-path="00 Home"] .nav-folder-title-content::before { content:"🏠"; }
+.nav-folder-title[data-path="01 Daily"] .nav-folder-title-content::before { content:"☀️"; }
+.nav-folder-title[data-path="02 Weekly"] .nav-folder-title-content::before { content:"🗞️"; }
+.nav-folder-title[data-path="03 Drop"] .nav-folder-title-content::before { content:"📥"; }
+.nav-folder-title[data-path="04 Notes"] .nav-folder-title-content::before { content:"📚"; }
+.nav-folder-title[data-path="05 Logs"] .nav-folder-title-content::before { content:"💪"; }
+.nav-folder-title[data-path="06 Views"] .nav-folder-title-content::before { content:"📊"; }
+.nav-folder-title[data-path="07 Private"] .nav-folder-title-content::before { content:"🔒"; }
+.nav-folder-title[data-path="08 Templates"] .nav-folder-title-content::before { content:"🧩"; }
+.nav-folder-title[data-path="09 System"] .nav-folder-title-content::before { content:"⚙️"; }
+
+/* Home and daily pages: hide the clutter at the top */
+.home .inline-title, .home .metadata-container { display:none !important; }
+.home { --file-line-width:1080px; }
+.home h1, .home .HyperMD-header-1 {
+  background:linear-gradient(110deg,var(--ld-brand) 0%,color-mix(in srgb,var(--ld-brand),#fff 14%) 62%,var(--ld-brand-2) 100%);
+  color:#fff; padding:26px 28px; border-radius:14px; margin:0 0 6px;
+}
+
+/* Cards */
+.callout[data-callout="cards"], .callout[data-callout="nav"] { background:none; border:0; padding:0; margin:0 0 6px; mix-blend-mode:normal; overflow:visible; }
+.callout[data-callout="cards"] > .callout-title, .callout[data-callout="nav"] > .callout-title { display:none; }
+.callout[data-callout="cards"] > .callout-content { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr)); gap:12px; padding:0; overflow:visible; }
+.callout[data-callout="cards"] > .callout-content:has(> [data-callout="today"]) { grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr)); }
+.callout[data-callout="cards"] .callout { margin:0; background:var(--ld-card); border:1px solid var(--ld-line); border-top:3px solid rgb(var(--callout-color)); border-radius:12px; padding:12px 14px; mix-blend-mode:normal; }
+.callout[data-callout="cards"] .callout .callout-content { padding:0; font-size:.93em; }
+.callout[data-callout="cards"] .callout .callout-content p { margin:6px 0 0; }
+.callout[data-callout="cards"] .callout .contains-task-list { padding-inline-start:0; margin:6px 0 0; }
+.callout[data-callout="nav"] > .callout-content { padding:0; }
+.callout[data-callout="nav"] > .callout-content p { display:flex; flex-wrap:wrap; gap:8px; margin:8px 0; }
+.callout[data-callout="nav"] a { background:var(--ld-card); border:1px solid var(--ld-line); border-radius:999px; padding:5px 15px; font-weight:600; background-image:none; text-decoration:none; }
+.callout[data-callout="nav"] a:hover { border-color:var(--ld-gold); }
+
+.callout[data-callout="today"]   { --callout-color:255,184,28;  --callout-icon:lucide-sun; }
+.callout[data-callout="soon"]    { --callout-color:90,140,255;  --callout-icon:lucide-calendar-days; }
+.callout[data-callout="math"]    { --callout-color:90,140,255;  --callout-icon:lucide-sigma; }
+.callout[data-callout="physics"] { --callout-color:255,184,28;  --callout-icon:lucide-atom; }
+.callout[data-callout="chem"]    { --callout-color:67,190,140;  --callout-icon:lucide-flask-conical; }
+.callout[data-callout="code"]    { --callout-color:170,130,255; --callout-icon:lucide-terminal; }
+.callout[data-callout="writing"] { --callout-color:240,125,110; --callout-icon:lucide-pen-line; }
+.callout[data-callout="school"]  { --callout-color:90,140,255;  --callout-icon:lucide-graduation-cap; }
+.callout[data-callout="career"]  { --callout-color:170,130,255; --callout-icon:lucide-briefcase; }
+.callout[data-callout="fitness"] { --callout-color:240,125,110; --callout-icon:lucide-dumbbell; }
+.callout[data-callout="mind"]    { --callout-color:67,190,140;  --callout-icon:lucide-leaf; }
+
+/* Tasks: gold edge = today, orange = ready for a new date */
+.plugin-tasks-list-item:has(.task-due[data-task-due="today"]),
+.plugin-tasks-list-item:has(.task-scheduled[data-task-scheduled="today"]) { box-shadow:inset 3px 0 0 var(--ld-gold); background:rgba(255,184,28,.09); border-radius:6px; }
+.plugin-tasks-list-item:has(.task-due[data-task-due^="past"]) { box-shadow:inset 3px 0 0 var(--color-orange); background:rgba(var(--color-orange-rgb),.12); border-radius:6px; }
+
+/* Tables */
+.markdown-rendered table { border-radius:8px; overflow:hidden; }
+.markdown-rendered th { background:var(--ld-card); color:var(--ld-blue); }
+
+/* Daily note: numbers in a compact strip so the writing comes first */
+.daily .metadata-properties-heading, .daily .metadata-add-button,
+.daily .metadata-property:is([data-property-key="cssclasses"],[data-property-key="type"],[data-property-key="area"],[data-property-key="date"]) { display:none !important; }
+.daily .metadata-container { background:var(--ld-card); border:1px solid var(--ld-line); border-radius:12px; padding:6px 10px; margin-bottom:14px; }
+.daily .metadata-properties { display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:0 12px; }
+.daily .inline-title { color:var(--ld-gold); }
+
+/* Hide the label rows on every other note, keep the useful ones */
+.metadata-property[data-property-key="cssclasses"] { display:none; }
+.plugin-tasks-list-item .tasks-list-text { padding-left:8px; display:inline-block; }

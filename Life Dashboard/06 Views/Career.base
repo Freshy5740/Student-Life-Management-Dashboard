@@ -1,0 +1,16 @@
+filters:
+  and:
+    - type == "opportunity"
+    - '!file.inFolder("08 Templates")'
+views:
+  - type: table
+    name: Career
+    order:
+      - file.name
+      - kind
+      - fit
+      - deadline
+      - status
+    sort:
+      - property: fit
+        direction: DESC

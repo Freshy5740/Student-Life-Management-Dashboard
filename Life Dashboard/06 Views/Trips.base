@@ -1,0 +1,15 @@
+filters:
+  and:
+    - type == "trip"
+    - '!file.inFolder("08 Templates")'
+views:
+  - type: table
+    name: Trips
+    order:
+      - file.name
+      - when
+      - budget
+      - status
+    sort:
+      - property: when
+        direction: ASC

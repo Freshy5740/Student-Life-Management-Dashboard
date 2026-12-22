@@ -1,0 +1,9 @@
+# Machine-specific Obsidian files
+**/.obsidian/workspace*.json
+**/.obsidian/plugins/*/main.js
+**/.obsidian/plugins/*/styles.css
+**/.obsidian/plugins/*/manifest.json
+**/.obsidian/plugins/*/*.bak
+.trash/
+.DS_Store
+Thumbs.db

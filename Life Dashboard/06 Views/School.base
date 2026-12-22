@@ -1,0 +1,17 @@
+filters:
+  and:
+    - or:
+        - area == "school"
+        - 'file.inFolder("04 Notes/Courses")'
+    - '!file.inFolder("08 Templates")'
+views:
+  - type: table
+    name: School
+    order:
+      - file.name
+      - course
+      - type
+      - date
+    sort:
+      - property: date
+        direction: DESC
